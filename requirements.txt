@@ -1,0 +1,10 @@
+transformers
+tokenizers
+datasets
+huggingface_hub
+sentencepiece
+tiktoken
+protobuf
+jupyter
+ipykernel
+torch

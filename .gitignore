@@ -1,0 +1,25 @@
+# Python virtual environment
+.venv/
+
+# Local environment files
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Generated artifacts (tokenizers, model exports, checkpoints)
+artifacts/**
+
+# Hugging Face cache (optional local cache)
+.cache/
