@@ -2,7 +2,7 @@
 
 A beginner-friendly learning repository for practical Hugging Face NLP workflows.
 
-It covers login, datasets, tokenization, and training custom tokenizers in a simple notebook sequence.
+It covers login, datasets, tokenization, custom tokenizers, embeddings, model downloads, evaluation, and Hugging Face Hub APIs in a simple notebook sequence.
 
 ## Learning flow
 
@@ -12,10 +12,14 @@ It covers login, datasets, tokenization, and training custom tokenizers in a sim
 4. `notebooks/04_custom_dataset.ipynb`
 5. `notebooks/05_tokenization.ipynb`
 6. `notebooks/06_train_own_tokenizer.ipynb`
+7. `notebooks/7.Embeding.ipynb`
+8. `notebooks/8.Download_Model.ipynb`
+9. `notebooks/9.Evaluation_Martrix.ipynb`
+10. `notebooks/10.hf-api.ipynb`
 
 ## Project structure
 
-- `notebooks/` : source learning notebooks
+- `notebooks/` : source learning notebooks from basics to Hub API usage
 - `artifacts/tokenizers/` : generated tokenizer outputs
 - `artifacts/models/` : generated model outputs
 - `requirements.txt` : Python dependencies
@@ -67,6 +71,13 @@ Reason:
 1. Run `notebooks/06_train_own_tokenizer.ipynb`.
 2. Tokenizer outputs will be created under `artifacts/tokenizers/`.
 3. Other generated outputs can be saved under `artifacts/models/`.
+
+## Later notebooks
+
+1. `notebooks/7.Embeding.ipynb` explains embeddings, cosine similarity, and task-specific heads.
+2. `notebooks/8.Download_Model.ipynb` shows how to download and load a model locally and use a pipeline.
+3. `notebooks/9.Evaluation_Martrix.ipynb` covers accuracy, BLEU, ROUGE, and perplexity.
+4. `notebooks/10.hf-api.ipynb` explores the Hugging Face Hub API and inference client examples.
 
 ## Final note
 
