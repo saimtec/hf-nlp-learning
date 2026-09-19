@@ -53,7 +53,7 @@ Below is the high-level workflow of the Encoder-Decoder Transformer architecture
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/NLP-Learning.git
+git clone https://github.com/Saimtec/NLP-Learning.git
 
 # Create and activate virtual environment
 python -m venv .venv
