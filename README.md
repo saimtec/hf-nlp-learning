@@ -1,84 +1,123 @@
-# hf-nlp-learning
+# Hugging Face & Modern NLP Masterclass Roadmap
 
-A beginner-friendly learning repository for practical Hugging Face NLP workflows.
+A comprehensive, structured learning repository covering fundamental to advanced Natural Language Processing (NLP), Classical Vectorization, Deep Learning Embeddings, Hugging Face Ecosystem, and complete Transformer Architectures.
 
-It covers login, datasets, tokenization, custom tokenizers, embeddings, model downloads, evaluation, and Hugging Face Hub APIs in a simple notebook sequence.
+---
 
-## Learning flow
+## 📚 Complete Learning Notebook Sequence
 
-1. `notebooks/01_intro.ipynb`
-2. `notebooks/02_login.ipynb`
-3. `notebooks/03_dataset.ipynb`
-4. `notebooks/04_custom_dataset.ipynb`
-5. `notebooks/05_tokenization.ipynb`
-6. `notebooks/06_train_own_tokenizer.ipynb`
-7. `notebooks/7.Embeding.ipynb`
-8. `notebooks/8.Download_Model.ipynb`
-9. `notebooks/9.Evaluation_Martrix.ipynb`
-10. `notebooks/10.hf-api.ipynb`
+| # | Notebook | Focus Area | Key Concepts Covered |
+| :---: | :--- | :--- | :--- |
+| **01** | [`01_intro.ipynb`](notebooks/01_intro.ipynb) | NLP & Hugging Face Intro | Pipelines for sentiment analysis, text generation, NER, and QA. |
+| **02** | [`02_login.ipynb`](notebooks/02_login.ipynb) | Hub Authentication | `huggingface_hub` authentication, `.env` token management, security best practices. |
+| **03** | [`03_dataset.ipynb`](notebooks/03_dataset.ipynb) | Datasets Library | Loading, filtering, mapping, splitting, and inspecting Hugging Face datasets. |
+| **04** | [`04_custom_dataset.ipynb`](notebooks/04_custom_dataset.ipynb) | Custom Data Pipelines | Building custom HF datasets from CSV, JSON, and Pandas DataFrames. |
+| **05** | [`05_tokenization.ipynb`](notebooks/05_tokenization.ipynb) | Tokenization Foundations | `AutoTokenizer`, Subword (BPE, WordPiece), token IDs, padding, and attention masks. |
+| **06** | [`06_train_own_tokenizer.ipynb`](notebooks/06_train_own_tokenizer.ipynb) | Custom Tokenizer Training | Training a custom WordPiece/BPE tokenizer from scratch and saving artifacts. |
+| **07** | [`07_stemming_lemmatization.ipynb`](notebooks/07_stemming_lemmatization.ipynb) | Classical Text Normalization | Stemming (Porter, Snowball) vs. Lemmatization (WordNet, NLTK, spaCy). |
+| **08** | [`08_ner_and_pos.ipynb`](notebooks/08_ner_and_pos.ipynb) | Information Extraction | Named Entity Recognition (NER) & Part-of-Speech (POS) tagging pipelines. |
+| **09** | [`09_classical_encoding_tfidf.ipynb`](notebooks/09_classical_encoding_tfidf.ipynb) | Classical Vectorization | One-Hot Encoding, Bag-of-Words (BoW), TF-IDF matrix feature extraction. |
+| **10** | [`10_word2vec_skipgram.ipynb`](notebooks/10_word2vec_skipgram.ipynb) | Static Word Embeddings | Word2Vec architecture (CBOW vs. Skip-Gram), Gensim embeddings, cosine similarity. |
+| **11** | [`11_embeddings.ipynb`](notebooks/11_embeddings.ipynb) | Contextual Embeddings | Hugging Face `AutoModel` feature extraction, mean/CLS pooling, and task-specific heads. |
+| **12** | [`12_download_model.ipynb`](notebooks/12_download_model.ipynb) | Local Model Management | Offline model caching, snapshot downloading, and local inference execution. |
+| **13** | [`13_evaluation_metrics.ipynb`](notebooks/13_evaluation_metrics.ipynb) | Model Evaluation | Hugging Face `evaluate`, Accuracy, Precision, Recall, F1, BLEU, ROUGE, Perplexity. |
+| **14** | [`14_hf_api.ipynb`](notebooks/14_hf_api.ipynb) | Hugging Face Hub APIs | `InferenceClient`, Serverless API endpoints, and remote model repository management. |
+| **15** | [`15_Transformer_Architecture.ipynb`](notebooks/15_Transformer_Architecture.ipynb) | Transformer Deep-Dive | Complete Vaswani et al. architecture, Encoder-Decoder stacks, Multi-Head Self-Attention ($Q, K, V$), Scaling factor $\sqrt{d_k}$ proof, Sinusoidal Positional Encodings, Feed-Forward Networks, LayerNorm & Residuals, Causal Masking, Cross-Attention, Teacher Forcing vs. Autoregressive inference, pure PyTorch implementation. |
 
-## Project structure
+---
 
-- `notebooks/` : source learning notebooks from basics to Hub API usage
-- `artifacts/tokenizers/` : generated tokenizer outputs
-- `artifacts/models/` : generated model outputs
-- `requirements.txt` : Python dependencies
+## 🏗️ Transformer Architecture Pipeline Overview
 
-## Setup (step by step)
+Below is the high-level workflow of the Encoder-Decoder Transformer architecture detailed in **`15_Transformer_Architecture.ipynb`**:
 
-1. Create and activate a virtual environment.
-2. Install dependencies:
+![Transformer Full Pipeline](notebooks/images/01_transformer_full_pipeline.png)
+
+### Key Architectural Components
+
+1. **Multi-Head Self-Attention (MHSA):** Computes dynamic contextual token interactions using Query ($Q$), Key ($K$), and Value ($V$) projections:
+   $$\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V$$
+2. **Positional Encoding:** Injects sequence order using sinusoidal functions across embedding dimensions:
+   $$\mathrm{PE}_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{2i/d}}\right), \quad \mathrm{PE}_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d}}\right)$$
+3. **Position-wise Feed-Forward Network (FFN):** Processes representations independently per token ($d_{model} \to 4d_{model} \to d_{model}$).
+4. **Causal Masked Decoder Attention:** Prevents future token visibility during autoregressive generation.
+
+---
+
+## 🛠️ Environment Setup & Installation
+
+### 1. Prerequisites
+- Python 3.9+ installed
+- Virtual environment tool (`venv` or `conda`)
+
+### 2. Step-by-Step Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/your-username/hf-nlp-learning.git
+cd hf-nlp-learning
+
+# Create and activate virtual environment
+python -m venv .venv
+
+# On Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+
+# On Linux/macOS:
+source .venv/bin/activate
+
+# Install required dependencies
 pip install -r requirements.txt
 ```
 
-3. Add a local `.env` file in the project root.
-4. Put your Hugging Face token in `.env`:
+### 3. Hugging Face Authentication Setup
+
+Create a `.env` file in the root directory:
 
 ```env
-HF_TOKEN=your_huggingface_token_here
+HF_TOKEN=your_huggingface_access_token_here
 ```
 
-Notes:
-- `HF_TOKEN` is the recommended variable name.
-- `notebooks/02_login.ipynb` also supports fallback variables used during learning (`write` and `read`).
+> **Security Note:** Never commit your `.env` file or hardcode tokens into Jupyter Notebook cells. The `.gitignore` file is configured to exclude sensitive files.
 
-## Hugging Face token safety
+---
 
-1. Never hardcode tokens in notebook cells.
-2. Never print token values in outputs.
-3. Keep `.env` local only (already ignored by git).
-4. If a token is ever exposed, rotate/revoke it immediately in Hugging Face settings.
+## 📂 Project Directory Structure
 
-## What is pushed vs not pushed
+```text
+nlp-ml-learning/
+│
+├── notebooks/                              # Sequenced Learning Notebooks
+│   ├── 01_intro.ipynb                      # Intro & HF Pipelines
+│   ├── 02_login.ipynb                      # HF Hub Authentication
+│   ├── 03_dataset.ipynb                    # Datasets Library
+│   ├── 04_custom_dataset.ipynb             # Custom Dataset Construction
+│   ├── 05_tokenization.ipynb               # Tokenization Mechanics
+│   ├── 06_train_own_tokenizer.ipynb        # Tokenizer Training
+│   ├── 07_stemming_lemmatization.ipynb     # Classical Normalization
+│   ├── 08_ner_and_pos.ipynb                # Information Extraction
+│   ├── 09_classical_encoding_tfidf.ipynb   # TF-IDF & BoW
+│   ├── 10_word2vec_skipgram.ipynb          # Word2Vec Embeddings
+│   ├── 11_embeddings.ipynb                 # Contextual Embeddings
+│   ├── 12_download_model.ipynb             # Local Model Management
+│   ├── 13_evaluation_metrics.ipynb         # Evaluation & Metrics
+│   ├── 14_hf_api.ipynb                     # Serverless & Hub API
+│   ├── 15_Transformer_Architecture.ipynb  # Transformer Masterclass Notes
+│   └── images/                             # High-Resolution Architectural Diagrams
+│       ├── 01_transformer_full_pipeline.png
+│       ├── 02_encoder_block.png
+│       ├── 03_decoder_block.png
+│       └── 04_qkv_attention_pipeline.png
+│
+├── artifacts/                              # Generated Outputs (Tokenizer/Model artifacts)
+├── .env.example                            # Template for environment configuration
+├── .gitignore                              # Git exclusion rules
+├── requirements.txt                        # Project Python dependencies
+└── README.md                               # Repository Documentation
+```
 
-Source files pushed to GitHub:
-- `notebooks/*.ipynb`
-- `README.md`
-- `requirements.txt`
-- `.gitignore`
+---
 
-Generated files not pushed by default:
-- `artifacts/**`
+## 📄 License & Acknowledgments
 
-Reason:
-- Artifact files are generated outputs and can be recreated by running the notebooks.
-- Keeping them out of git keeps the repository cleaner and lighter.
-
-## How to regenerate artifacts
-
-1. Run `notebooks/06_train_own_tokenizer.ipynb`.
-2. Tokenizer outputs will be created under `artifacts/tokenizers/`.
-3. Other generated outputs can be saved under `artifacts/models/`.
-
-## Later notebooks
-
-1. `notebooks/7.Embeding.ipynb` explains embeddings, cosine similarity, and task-specific heads.
-2. `notebooks/8.Download_Model.ipynb` shows how to download and load a model locally and use a pipeline.
-3. `notebooks/9.Evaluation_Martrix.ipynb` covers accuracy, BLEU, ROUGE, and perplexity.
-4. `notebooks/10.hf-api.ipynb` explores the Hugging Face Hub API and inference client examples.
-
-## Final note
-
-This repository is intentionally simple and learning-focused. 
+This repository is maintained for practical NLP learning and deep-dive research into modern language models.  
+* **Reference Paper:** *"Attention Is All You Need"* (Vaswani et al., 2017).
